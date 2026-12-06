@@ -10,3 +10,7 @@ One big button to get out of awkward dates, meetings and conversations. Mobile-f
 Built for phones: safe-area insets, 100dvh, 44px+ touch targets, reduced-motion support.
 
 **Live:** https://escape-virid.vercel.app
+
+## Architecture and evaluation
+
+![Component map and evaluation](docs/architecture.png)
