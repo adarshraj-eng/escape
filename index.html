@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0f1c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="Escape: one button to get out of awkward dates, meetings and conversations.">
+<title>Escape</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚪</text></svg>">
+<style>
+:root{--bg:#0a0f1c;--panel:#131a2e;--panel2:#1b2440;--text:#eef2ff;--muted:#8f9bc0;--amber:#ffb020;--red:#ff4d4d;--green:#34d27b;--line:rgba(255,255,255,.09);
+  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--text);overscroll-behavior:none}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:clamp(15px,4vw,17px);line-height:1.35;overflow:hidden;-webkit-text-size-adjust:100%;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+input{font:inherit;font-size:16px;color:var(--text);user-select:text;-webkit-user-select:text}
+#app{height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:calc(var(--sat) + 14px) 18px calc(var(--sab) + 14px);
+  background:radial-gradient(90% 50% at 50% 38%,rgba(255,176,32,.13),transparent 70%),var(--bg)}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.brand{font-weight:900;letter-spacing:.18em;font-size:.95rem;text-transform:uppercase}
+.brand i{color:var(--amber);font-style:normal}
+.seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:4px;gap:4px}
+.seg button{flex:1;min-height:44px;border-radius:12px;font-weight:700;font-size:.85rem;color:var(--muted)}
+.seg button.on{background:var(--panel2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+.big{--s:clamp(170px,52vw,230px);width:var(--s);height:var(--s);border-radius:50%;position:relative;font-weight:900;font-size:1.3rem;letter-spacing:.06em;text-transform:uppercase;color:#1a1100;
+  background:radial-gradient(circle at 35% 30%,#ffd37a,var(--amber) 55%,#c97a00);box-shadow:0 18px 50px -12px rgba(255,176,32,.7),inset 0 -8px 20px rgba(0,0,0,.2)}
+.big::before,.big::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--amber);animation:pulse 2.4s ease-out infinite;pointer-events:none}
+.big::after{animation-delay:1.2s}
+@keyframes pulse{from{transform:scale(1);opacity:.6}to{transform:scale(1.5);opacity:0}}
+.big:active{transform:scale(.95)}
+.big.armed{background:radial-gradient(circle at 35% 30%,#ff9a9a,var(--red) 60%,#a30000);color:#fff;box-shadow:0 18px 50px -12px rgba(255,77,77,.7)}
+.big.armed::before,.big.armed::after{border-color:var(--red)}
+.big small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.1em;opacity:.7;margin-top:4px}
+.lbl{font-size:.75rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.chip{min-height:44px;padding:8px 16px;border-radius:99px;background:var(--panel);border:1.5px solid var(--line);font-weight:700;font-size:.9rem}
+.chip.on{border-color:var(--amber);color:var(--amber);background:rgba(255,176,32,.1)}
+.in{width:100%;max-width:300px;min-height:48px;background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;text-align:center;outline:none}
+.in:focus{border-color:var(--amber)}
+.out{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px 18px;min-height:130px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.out .t{font-size:clamp(1.15rem,5vw,1.4rem);font-weight:800;line-height:1.3}
+.out .k{font-size:.72rem;font-weight:800;color:var(--amber);letter-spacing:.1em;text-transform:uppercase}
+.mini{display:flex;gap:8px;justify-content:center}
+.mini button{min-height:44px;padding:8px 16px;border-radius:12px;background:var(--panel2);font-weight:700;font-size:.85rem;border:1px solid var(--line)}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted);min-height:56px}
+.sw{position:relative;width:52px;height:32px;border-radius:16px;background:var(--panel2);border:1px solid var(--line);flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--muted);transition:transform .2s,background .2s}
+.sw.on{background:rgba(255,176,32,.25);border-color:var(--amber)}
+.sw.on::after{transform:translateX(20px);background:var(--amber)}
+/* call overlay */
+.call{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(var(--sat) + 70px) 24px calc(var(--sab) + 60px);
+  background:linear-gradient(180deg,#1b2036,#06080f);text-align:center}
+.call.on{display:flex}
+.call .av{width:104px;height:104px;border-radius:50%;background:linear-gradient(145deg,#5a6385,#2c3350);display:grid;place-items:center;font-size:2.8rem;font-weight:700;margin:0 auto 18px}
+.call .nm{font-size:2rem;font-weight:700;word-break:break-word}
+.call .st{color:var(--muted);margin-top:6px;font-size:1.05rem}
+.call .acts{display:flex;justify-content:space-around;width:100%;max-width:340px}
+.call .acts button{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.85rem;color:#cdd3ee;min-width:80px;min-height:44px}
+.call .acts i{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:1.8rem;font-style:normal;color:#fff}
+.call .dec i{background:var(--red)}.call .acc i{background:var(--green)}
+.call.ring .acc i{animation:shake 1s infinite}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(14deg)}60%{transform:rotate(-8deg)}}
+.say{margin-top:24px;font-size:.95rem;color:var(--amber);min-height:2.7em;max-width:300px}
+.toast{position:fixed;left:50%;bottom:calc(var(--sab) + 90px);transform:translateX(-50%);background:#fff;color:#111;font-weight:700;padding:10px 16px;border-radius:99px;z-index:60;font-size:.85rem;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}
+.toast.on{opacity:1}
+@media (max-height:620px){.big{--s:140px}.stage{gap:10px}.out{min-height:100px;padding:14px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top"><div class="brand">Es<i>cape</i></div><div style="font-size:.75rem;color:var(--muted)" id="mood">stay calm</div></div>
+  <div class="seg" id="seg">
+    <button data-m="call">📞 Fake call</button>
+    <button data-m="excuse">💬 Excuse</button>
+    <button data-m="silence">🤐 Silence</button>
+  </div>
+  <div class="stage" id="stage"></div>
+  <div class="foot"><span>📳 Shake to trigger</span><button class="sw" id="shake" aria-label="Shake to trigger" role="switch"></button></div>
+</div>
+
+<div class="call" id="call">
+  <div><div class="av" id="cav">M</div><div class="nm" id="cnm">Mom</div><div class="st" id="cst">mobile</div><div class="say" id="say"></div></div>
+  <div class="acts" id="cacts"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1800)}
+
+/* ---------- content ---------- */
+const EXCUSES={
+Anywhere:["I need to take this call, it's my landlord.","I just remembered I left the stove on. Back soon, hopefully.","My phone says my ride is outside. Sorry, I have to run.","I need to move my car before it gets towed.","I'm so sorry, my sister just texted. It's an emergency, sort of.","I have a deadline in 20 minutes that I completely forgot about."],
+Date:["Wow, I'm having such a good time, but I have an early flight. I should really go.","My roommate locked themselves out. I'm the only one with a key.","I just got a work message I can't ignore. Can I call you tomorrow?","I'm feeling a bit off suddenly. I think I should head home.","My friend is stuck outside and I'm the designated rescuer."],
+Meeting:["Sorry, I need to step out. I'm getting a call from a client.","My laptop is about to die and my charger is in my bag. Two minutes!","I need to drop off. My next meeting started five minutes ago.","Can we park this? I have to join another call, I'll send notes.","Bad connection on my end. I'll rejoin in a moment."],
+Party:["I told my neighbour I'd feed their cat. It's now or never.","My Uber is surge pricing and it's cheaper if I leave now.","I need some air. If I don't come back, it was lovely meeting you.","I have a very early morning, so I'm doing a graceful exit.","I think I left my wallet in the car. Back in a sec."]};
+const BREAKERS=["Would you rather always be 10 minutes late or 20 minutes early?","What's a food you'll defend to the death?","What's the best thing you've watched in the last month?","If you could instantly master one skill, what would it be?","What was your first ever job?","What's a weird hill you're willing to die on?","Which fictional place would you actually live in?","What's the worst haircut you've ever had?","What's a song you secretly love?","Would you rather fly or be invisible?","What's the most useful thing you own?","If you won a free week off, where would you go?","What's your go-to comfort show?","What's the best meal you've ever had?","What's something you recently learned that surprised you?","Dogs or cats, and does your answer hold up under pressure?","What would your karaoke song be?","If you could have dinner with any person, alive or not, who is it?"];
+const SCRIPT=["Say: \"Hey, yeah, I'm here.\"","Say: \"Oh no, right now?\"","Say: \"Okay, okay. Give me five minutes.\"","Say: \"No, don't touch anything. I'm coming.\"","Say: \"Mm-hmm. Yep. I'll leave now.\"","Frown a little. Nod slowly."];
+
+/* ---------- state ---------- */
+let S=Object.assign({mode:"call",name:"Mom",delay:0,ctx:"Anywhere",shake:false},store.get("esc",{}));
+const save=()=>store.set("esc",S);
+let cur={excuse:null,silence:null};
+let pending=null; // {t:timerId,end:ms}
+
+/* ---------- views ---------- */
+function render(){
+  document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.m===S.mode));
+  $("#shake").classList.toggle("on",S.shake);$("#shake").setAttribute("aria-checked",S.shake);
+  const st=$("#stage");
+  if(S.mode==="call"){
+    st.innerHTML=`<div><div class="lbl">Who's calling?</div><input class="in" id="nm" maxlength="20" autocomplete="off" value="${esc(S.name)}"></div>
+      <div><div class="lbl">Ring me in</div><div class="row">${[[0,"Now"],[10,"10 sec"],[30,"30 sec"],[60,"1 min"]].map(([v,l])=>`<button class="chip ${S.delay===v?"on":""}" data-d="${v}">${l}</button>`).join("")}</div></div>
+      <button class="big ${pending?"armed":""}" id="go">${pending?`Cancel<small id="cd"></small>`:"Ring me"}</button>`;
+    $("#nm").oninput=e=>{S.name=e.target.value;save()};
+    if(pending)tickCd();
+  }else if(S.mode==="excuse"){
+    st.innerHTML=`<div class="row">${Object.keys(EXCUSES).map(c=>`<button class="chip ${S.ctx===c?"on":""}" data-c="${c}">${c}</button>`).join("")}</div>
+      ${cur.excuse?`<div class="out"><div class="k">Say this</div><div class="t">${esc(cur.excuse)}</div><div class="mini"><button id="spk">🔊 Whisper it</button><button id="cpy">Copy</button></div></div>`:""}
+      <button class="big" id="go">Get<br>excuse</button>`;
+  }else{
+    st.innerHTML=`${cur.silence?`<div class="out"><div class="k">Break the silence</div><div class="t">${esc(cur.silence)}</div></div>`:`<div class="lbl" style="max-width:260px;text-transform:none;font-size:.95rem;letter-spacing:0">Tap when the room goes quiet. I'll hand you something to say.</div>`}
+      <button class="big" id="go">Break<br>it</button>`;
+  }
+}
+function act(){
+  vib(15);
+  if(S.mode==="call"){
+    if(pending){clearInterval(pending.t);pending=null;render();return}
+    S.name=($("#nm")?.value||S.name).trim()||"Mom";save();
+    if(S.delay===0){showCall();return}
+    pending={end:Date.now()+S.delay*1000};
+    pending.t=setInterval(()=>{if(Date.now()>=pending.end){clearInterval(pending.t);pending=null;render();showCall()}else tickCd()},250);
+    render();
+  }else if(S.mode==="excuse"){
+    let e;do{e=pick(EXCUSES[S.ctx])}while(e===cur.excuse&&EXCUSES[S.ctx].length>1);
+    cur.excuse=e;render();
+  }else{
+    let e;do{e=pick(BREAKERS)}while(e===cur.silence);
+    cur.silence=e;render();
+  }
+}
+function tickCd(){const e=$("#cd");if(e&&pending)e.textContent=Math.max(0,Math.ceil((pending.end-Date.now())/1000))+"s"}
+
+$("#seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.mode=b.dataset.m;save();render()};
+$("#stage").onclick=e=>{
+  const d=e.target.closest("[data-d]"),c=e.target.closest("[data-c]");
+  if(d){S.delay=+d.dataset.d;save();render()}
+  else if(c){S.ctx=c.dataset.c;cur.excuse=null;save();render()}
+  else if(e.target.closest("#go"))act();
+  else if(e.target.closest("#cpy")){(navigator.clipboard?navigator.clipboard.writeText(cur.excuse):Promise.reject()).then(()=>toast("Copied"),()=>toast("Couldn't copy"))}
+  else if(e.target.closest("#spk")){
+    if(!("speechSynthesis" in window)){toast("Speech not supported");return}
+    speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(cur.excuse);u.volume=.4;u.rate=.95;speechSynthesis.speak(u);
+  }
+};
+
+/* ---------- fake call ---------- */
+let ac=null,ringT=null,vibT=null,callT=null,sayT=null;
+function audio(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume()}catch(e){}}
+function burst(){
+  if(!ac)return;const t=ac.currentTime;
+  [0,.5].forEach(o=>[440,480].forEach(f=>{
+    const os=ac.createOscillator(),g=ac.createGain();os.frequency.value=f;os.type="sine";
+    g.gain.setValueAtTime(0,t+o);g.gain.linearRampToValueAtTime(.12,t+o+.03);g.gain.setValueAtTime(.12,t+o+.35);g.gain.linearRampToValueAtTime(0,t+o+.4);
+    os.connect(g).connect(ac.destination);os.start(t+o);os.stop(t+o+.42);
+  }));
+}
+function showCall(){
+  const nm=S.name||"Mom";
+  $("#cnm").textContent=nm;$("#cav").textContent=nm.trim().charAt(0).toUpperCase()||"?";
+  $("#cst").textContent="mobile";$("#say").textContent="";
+  $("#cacts").innerHTML=`<button class="dec" data-a="dec"><i>✕</i>Decline</button><button class="acc" data-a="acc"><i>📞</i>Accept</button>`;
+  $("#call").className="call on ring";
+  audio();burst();ringT=setInterval(burst,3000);
+  vib([500,250,500]);vibT=setInterval(()=>vib([500,250,500]),3000);
+}
+function stopRing(){clearInterval(ringT);clearInterval(vibT);vib(0)}
+function endCall(){
+  stopRing();clearInterval(callT);clearInterval(sayT);
+  $("#call").className="call";render();
+}
+$("#cacts").onclick=e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.a==="dec"||b.dataset.a==="end")return endCall();
+  // accept
+  stopRing();$("#call").className="call on";
+  const t0=Date.now();
+  $("#cst").textContent="00:00";
+  callT=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$("#cst").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")},500);
+  $("#say").textContent=pick(SCRIPT);sayT=setInterval(()=>$("#say").textContent=pick(SCRIPT),6000);
+  $("#cacts").innerHTML=`<button class="dec" data-a="end"><i>✕</i>End call</button>`;
+};
+
+/* ---------- shake ---------- */
+let lastShake=0,lx=0,ly=0,lz=0;
+function onMotion(e){
+  const a=e.accelerationIncludingGravity;if(!a)return;
+  const d=Math.abs(a.x-lx)+Math.abs(a.y-ly)+Math.abs(a.z-lz);lx=a.x;ly=a.y;lz=a.z;
+  const now=Date.now();
+  if(d>35&&now-lastShake>2500&&!$("#call").classList.contains("on")){lastShake=now;act()}
+}
+async function setShake(on){
+  if(on){
+    if(typeof DeviceMotionEvent==="undefined"){toast("Shake isn't supported on this device");return}
+    if(typeof DeviceMotionEvent.requestPermission==="function"){
+      try{if(await DeviceMotionEvent.requestPermission()!=="granted"){toast("Motion access denied");return}}catch(e){toast("Couldn't enable shake");return}
+    }
+    window.addEventListener("devicemotion",onMotion);toast("Shake is on");
+  }else window.removeEventListener("devicemotion",onMotion);
+  S.shake=on;save();render();
+}
+$("#shake").onclick=()=>setShake(!S.shake);
+
+render();
+if(S.shake){S.shake=false;/* needs a fresh tap for permission on iOS */save();render()}
+</script>
+</body>
+</html>
