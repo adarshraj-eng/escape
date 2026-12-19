@@ -234,6 +234,10 @@ body::after{background:radial-gradient(circle at 80% 22%,transparent 0 56px,rgba
 .am{font-size:.72rem;text-transform:capitalize;font-weight:600;opacity:.8}
 .aemp{padding:12px 0 10px;font-size:.85rem;opacity:.65}
 body::before,body::after{display:none!important}
+.dwrap{position:relative;display:grid}
+.dwrap .dial{width:100%}
+.dreset{position:absolute;top:9px;right:9px;z-index:3;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.04));box-shadow:var(--rim),0 4px 10px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(.5px);backdrop-filter:blur(.5px)}
+.dreset svg{width:17px;height:17px}
 </style>
 </head>
 <body>
@@ -251,10 +255,11 @@ body::before,body::after{display:none!important}
   </section>
 
   <div class="row2" data-t>
-    <button class="tile dial" id="dial" aria-label="Change ring delay">
+    <div class="dwrap"><button class="tile dial" id="dial" aria-label="Change ring delay">
       <svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pg" id="pg" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
       <div class="dc"><b id="dtime">00:10</b><small id="dsub">RING DELAY</small></div>
     </button>
+    <button class="dreset" id="dreset" aria-label="Reset timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.7L3 8"/><path d="M3 3v5h5"/></svg></button></div>
     <div class="tile blobt"><button class="bw" id="bw" aria-label="Change caller"><div class="blob" id="blob"></div></button><input class="inset in" id="nm" maxlength="20" autocomplete="off" aria-label="Caller name"></div>
   </div>
 
@@ -440,6 +445,9 @@ document.addEventListener("pointerdown",e=>{const b=e.target.closest(".pill,.rou
 $("#seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(pending){toast("Cancel the timer first");return}S.mode=b.dataset.m;save();render()};
 $("#go").onclick=act;
 $("#bw").onclick=another;
+$("#dreset").onclick=e=>{
+  e.stopPropagation();vib(10);
+  const was=pending;stopTimer();S.delay=0;S.auto=0;save();render();toast(was?"Timer cancelled and reset":"Timer reset")};
 $("#dial").onclick=()=>{
   if(pending)return;
   if(S.mode==="silence")S.auto=AUTOS[(AUTOS.indexOf(S.auto)+1)%AUTOS.length];
