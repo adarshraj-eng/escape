@@ -2,6 +2,7 @@
 
 One big button to get out of awkward dates, meetings and conversations. Mobile-first, single `index.html`, no dependencies, works offline.
 
+- **First-run intro and plain labels:** a 3-step intro, delay buttons, and a Stealth mode that hides the countdown.
 - **Wallet-style UI:** black liquid-glass design modelled on Apple Wallet. A card up top, round action buttons, one big Escape button, and a list of recent escapes.
 - **Fake call:** realistic incoming-call screen with ringtone, vibration and a custom caller name. Ring now or after 10s to 5 min. Accept it and get a cheat script of what to say.
 - **Fake text:** a notification banner with a tone. Pick the message type (urgent, work, family, friend or your own) and when it arrives.

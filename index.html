@@ -240,6 +240,41 @@ body::before,body::after{display:none!important}
 .dreset svg{width:17px;height:17px}
 .pill{background:linear-gradient(180deg,rgba(255,190,140,.95) 0%,rgba(255,122,48,.92) 45%,rgba(238,76,16,.95) 100%)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),inset 2px 2px 3px -1px rgba(255,255,255,.95),inset -2px -2px 3px -1px rgba(255,210,170,.6),0 10px 30px rgba(255,100,30,.45)!important;color:#fff;text-shadow:0 1px 4px rgba(120,30,0,.4)}
 .pill.armed{background:linear-gradient(180deg,rgba(255,170,110,.35),rgba(255,90,30,.3))!important;box-shadow:inset 0 0 0 1.5px rgba(255,140,70,.8),inset 0 3px 10px rgba(0,0,0,.25)!important;color:#ffd0b0}
+/* ===== usability pass ===== */
+.mdesc{margin:2px 6px 0;text-align:center;font-size:.86rem;line-height:1.35;color:rgba(255,255,255,.85);font-weight:500}
+.dchips{padding:2px 4px;display:flex;flex-direction:column;gap:7px}
+.dchips small,.res small{font-size:.7rem;letter-spacing:.09em;font-weight:700;color:rgba(255,255,255,.8)}
+.tip{margin:-2px 8px 0;text-align:center;font-size:.78rem;line-height:1.35;color:rgba(255,255,255,.78)}
+.tip[hidden]{display:none}
+.more{margin-top:4px}
+.more>summary{list-style:none;cursor:pointer;text-align:center;font-weight:700;font-size:.88rem;padding:12px;border-radius:99px;color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03));box-shadow:var(--rim)}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::after{content:" ▾"}.more[open]>summary::after{content:" ▴"}
+.more[open]>summary{margin-bottom:14px}
+.more>*:not(summary){margin-bottom:14px}
+.stl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;width:100%;text-align:left}
+.stt{display:flex;flex-direction:column;gap:3px}.stt b{font-size:.95rem}.stt small{font-size:.76rem;color:rgba(255,255,255,.78);font-weight:500}
+.rt{display:flex;align-items:center;gap:10px}
+#help{width:26px;height:26px;border-radius:50%;font-weight:800;font-size:.85rem;color:#fff;display:grid;place-items:center;box-shadow:var(--rim)}
+.dreset{width:40px;height:40px;top:8px;right:8px}.dreset svg{width:20px;height:20px}
+.seg button{text-align:center;font-size:.72rem;line-height:1.15}
+.seg .lb{display:block;max-width:76px}
+.pill .pl{font-size:1.25rem}
+.at small,.actv h3,.am,.rst,.aemp{color:rgba(255,255,255,.82);opacity:1}
+:focus-visible{outline:2px solid #ffc29a;outline-offset:3px}
+#board>*{transition:opacity .45s}
+body.stealth #board>*:not(.row3){opacity:.04!important;pointer-events:none}
+body.stealth .pill{opacity:.55}
+body.stealth .ps{display:none}
+.intro{position:fixed;inset:0;z-index:70;display:none;place-items:center;padding:24px;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.intro.on{display:grid}
+.icard{width:100%;max-width:360px;padding:26px 22px 20px;border-radius:30px;text-align:center;display:flex;flex-direction:column;gap:16px}
+.istep small{font-size:.7rem;letter-spacing:.12em;font-weight:700;color:rgba(255,255,255,.75)}
+.istep h2{font-size:1.45rem;margin:8px 0 10px}.istep p{font-size:1rem;line-height:1.45;color:rgba(255,255,255,.92)}
+.idots{display:flex;gap:7px;justify-content:center}.idots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.28)}.idots i.on{background:#ff8a3d;width:22px;border-radius:5px}
+.inav{display:flex;gap:10px;justify-content:space-between;align-items:center}
+.inav button{min-height:46px;padding:0 20px;border-radius:99px;font-weight:700;color:#fff}
+.ibtn{background:linear-gradient(180deg,rgba(255,190,140,.95),rgba(238,76,16,.95));box-shadow:inset 1.5px 1.5px 2px rgba(255,255,255,.8),0 8px 22px rgba(255,100,30,.4);min-width:120px}
 </style>
 </head>
 <body>
@@ -250,11 +285,17 @@ body::before,body::after{display:none!important}
 
 <div id="app"><div class="board" id="board">
   <section class="tile top card" data-t>
-    <div class="clk"><span class="brand"><i class="logo"></i>Escape</span><span id="tm">--:--</span></div>
+    <div class="clk"><span class="brand"><i class="logo"></i>Escape</span><span class="rt"><span id="tm">--:--</span><button id="help" aria-label="How it works">?</button></span></div>
     <div class="cchip" aria-hidden="true"></div>
     <div class="inset screen" id="out" aria-live="polite"></div>
     <div class="cfoot"><span id="dt">--/--</span><span id="cmode"></span></div>
   </section>
+
+  <div class="seg" id="seg" data-t role="tablist"><i id="thumb"></i>
+    <button data-m="call" role="tab"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11 11 0 003.5.56 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11 11 0 00.56 3.5 1 1 0 01-.25 1z"/></svg></span><span class="lb">Fake call</span></button><button data-m="text" role="tab"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a2 2 0 012 2v10a2 2 0 01-2 2H9l-5 4v-4a2 2 0 01-2-2V5a2 2 0 012-2z"/></svg></span><span class="lb">Fake text</span></button><button data-m="silence" role="tab"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 14.5A9 9 0 119.5 3a7 7 0 0011.5 11.5z"/></svg></span><span class="lb">Say something</span></button><button data-m="excuse" role="tab"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg></span><span class="lb">Get excuse</span></button>
+  </div>
+
+  <p class="mdesc" id="mdesc"></p>
 
   <div class="row2" data-t>
     <div class="dwrap"><button class="tile dial" id="dial" aria-label="Change ring delay">
@@ -265,16 +306,18 @@ body::before,body::after{display:none!important}
     <div class="tile blobt"><button class="bw" id="bw" aria-label="Change caller"><div class="blob" id="blob"></div></button><input class="inset in" id="nm" maxlength="20" autocomplete="off" aria-label="Caller name"></div>
   </div>
 
-  <div class="seg" id="seg" data-t role="tablist"><i id="thumb"></i>
-    <button data-m="call" role="tab"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11 11 0 003.5.56 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11 11 0 00.56 3.5 1 1 0 01-.25 1z"/></svg></span><span class="lb">Call</span></button><button data-m="text" role="tab"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a2 2 0 012 2v10a2 2 0 01-2 2H9l-5 4v-4a2 2 0 01-2-2V5a2 2 0 012-2z"/></svg></span><span class="lb">Text</span></button><button data-m="silence" role="tab"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 14.5A9 9 0 119.5 3a7 7 0 0011.5 11.5z"/></svg></span><span class="lb">Silence</span></button><button data-m="excuse" role="tab"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg></span><span class="lb">Excuse</span></button>
-  </div>
+  <div class="dchips" id="dchips" data-t></div>
+
+  <section class="tile res" id="res" data-t></section>
 
   <div class="row3" data-t>
     <button class="pill" id="go"></button>
   </div>
 
-  <section class="tile res" id="res" data-t></section>
+  <p class="tip" id="tip"></p>
 
+  <details class="more" id="more"><summary>More tools</summary>
+  <button class="tile stl" id="stealthT" data-t aria-label="Stealth mode"><span class="stt"><b>Stealth mode</b><small>Dims the screen and hides the countdown while a timer runs.</small></span><div class="sw" id="stealth" role="switch"></div></button>
   <div class="row5" data-t>
     <button class="tile recb" id="rec" aria-label="Start recording"><div class="micw" id="micw"></div><div class="t" id="rect">Record</div></button>
     <div class="tile recp"><div class="inset lvl" id="lvl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="rst" id="rst">Tap the mic to record a voice note.</div><div class="mini" id="rbtn"></div></div>
@@ -282,11 +325,14 @@ body::before,body::after{display:none!important}
 
   <div class="row4" data-t>
     <div class="tile sm"><div class="orb"></div><div class="t" id="brt">Breathe in</div></div>
-    <button class="tile sm" id="shakeT" aria-label="Shake to trigger"><div class="sw" id="shake" role="switch"></div><div class="t">Shake</div></button>
+    <button class="tile sm" id="shakeT" aria-label="Shake to trigger"><div class="sw" id="shake" role="switch"></div><div class="t">Shake to start</div></button>
     <div class="tile sm"><div class="usage"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="25" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="4"/><circle id="ur" cx="30" cy="30" r="25" fill="none" stroke="url(#ag)" stroke-width="4" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="157"/></svg><b id="uc">0</b></div><div class="t">Escapes</div></div>
   </div>
-  <section class="tile actv" id="actv" data-t><h3>Recent escapes</h3><div id="alist"></div></section>
+  <section class="tile actv" id="actv" data-t><h3>History · your last escapes</h3><div id="alist"></div></section>
+  </details>
 </div></div>
+
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="How Escape works"><div class="icard tile"><div class="istep" id="istep"></div><div class="idots" id="idots"></div><div class="inav"><button id="iskip">Skip</button><button id="inext" class="ibtn">Next</button></div></div></div>
 
 <div class="call" id="call">
   <div><div class="av" id="cav">M</div><div class="nm" id="cnm">Mom</div><div class="st" id="cst">mobile</div><div class="say inset" id="say"></div></div>
@@ -325,6 +371,9 @@ if(!AUTOS.includes(S.auto))S.auto=0;
 if(!TYPES[S.textType])S.textType="urgent";
 if(!Array.isArray(S.log))S.log=[];
 if(!EXCUSES[S.ctx])S.ctx="Anywhere";
+const MLABEL={call:"Fake call",text:"Fake text",silence:"Say something",excuse:"Get excuse"};
+const MDESC={call:"Your phone rings like a real incoming call. Choose who calls and when.",text:"A fake message pops up with a notification sound. Choose who texts, what it says and when.",silence:"Stuck in a quiet moment? Tap for a conversation starter.",excuse:"Get a believable reason to leave. Choose the situation, then when to reveal it."};
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
 const MI={call:'<path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11 11 0 003.5.56 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11 11 0 00.56 3.5 1 1 0 01-.25 1z"/>',text:'<path d="M4 3h16a2 2 0 012 2v10a2 2 0 01-2 2H9l-5 4v-4a2 2 0 01-2-2V5a2 2 0 012-2z"/>',silence:'<path d="M21 14.5A9 9 0 119.5 3a7 7 0 0011.5 11.5z"/>',excuse:'<path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/>'};
 function logEsc(){S.log.unshift({m:S.mode,n:S.name||"Mom",t:Date.now()});S.log.length=Math.min(S.log.length,4)}
 function renderAct(){
@@ -351,7 +400,14 @@ function setUses(){
   $("#ur").style.strokeDashoffset=157-157*Math.min(S.uses,25)/25;
 }
 function render(){
-  $("#cmode").textContent=S.mode.toUpperCase()+" · "+(S.name||"Mom");renderAct();
+  $("#cmode").textContent=MLABEL[S.mode].toUpperCase()+(S.mode==="call"||S.mode==="text"?" · "+(S.name||"Mom"):"");renderAct();
+  $("#mdesc").textContent=MDESC[S.mode];
+  document.body.classList.toggle("stealth",!!pending&&!!S.stealth);$("#stealth").classList.toggle("on",!!S.stealth);$("#stealth").setAttribute("aria-checked",!!S.stealth);
+  {const dc=S.mode==="call",dt=S.mode==="text",de=S.mode==="excuse",sil=S.mode==="silence";
+   const opts=sil?AUTOS.map(v=>[v,v?v+"s":"Off"]):DELAYS.map(v=>[v,DLABEL[v]]),cv=sil?S.auto:S.delay;
+   $("#dchips").innerHTML=`<small>${dc?"RING IN":dt?"TEXT IN":de?"REVEAL IN":"AUTO NEW LINE EVERY"}</small><div class="chips">`+opts.map(([v,l])=>`<button class="chip ${cv===v?"on":""}" data-d="${v}">${l}</button>`).join("")+`</div>`;
+   const tip=$("#tip");tip.hidden=sil&&!S.auto;
+   tip.textContent=IOS?"Keep this page open and your phone unlocked. Turn off silent mode so you can hear it.":"Keep this page open and your phone unlocked while the timer runs.";}
   const idx=["call","text","silence","excuse"].indexOf(S.mode);
   $("#thumb").style.transform=`translateX(${idx*100}%)`;
   document.querySelectorAll("#seg button").forEach(b=>{const on=b.dataset.m===S.mode;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
@@ -370,21 +426,21 @@ function render(){
   const go=$("#go");go.classList.toggle("armed",armed);
   go.classList.toggle("two",!armed);
   const when=S.delay?`in ${DLABEL[S.delay]}`:"right away";
-  const sub=call?`Call from ${esc(S.name||"Mom")} ${when}`:tx?`Text from ${esc(S.name||"Mom")} ${when}`:exc?`New excuse ${when}`:S.auto?`Conversation starter, auto every ${S.auto}s`:"Conversation starter";
+  const pl=call?(S.delay?`Call me in ${DLABEL[S.delay]}`:"Call me now"):tx?(S.delay?`Text me in ${DLABEL[S.delay]}`:"Text me now"):exc?(S.delay?`Get excuse in ${DLABEL[S.delay]}`:"Get an excuse"):(S.auto?"Start auto lines":"Give me a line");
+  const sub=call?`Ring from ${esc(S.name||"Mom")}`:tx?`Message from ${esc(S.name||"Mom")}`:exc?`Situation: ${esc(S.ctx)}`:S.auto?`New line every ${S.auto}s`:"Tap again for another";
   if(armed)go.innerHTML=`<span class="dot"></span>${pending.kind==="auto"?"Stop":"Cancel"}`;
-  else go.innerHTML=`<span class="pl">Escape</span><span class="ps">${sub}</span>`;
+  else go.innerHTML=`<span class="pl">${pl}</span><span class="ps">${sub}</span>`;
   const nm=esc(S.name||"Mom"),o=$("#out"),r=$("#res");
   let txt,has=false;
-  if(call)txt=armed?`${nm} is about to call. Hold your phone naturally.`:S.delay===0?`${nm} calls right away. Tap the dial to add a delay.`:`${nm} calls ${S.delay} seconds after you tap. Tap the dial to change it.`;
+  if(call)txt=armed?`${nm} is about to call. Hold your phone naturally.`:S.delay===0?`${nm} calls right away. Pick a delay below if you want to wait.`:`${nm} calls ${S.delay} seconds after you tap. Change the delay with the buttons below.`;
   else if(tx){has=!!cur.text&&!armed;txt=armed?`A text from ${nm} is on its way. Look natural.`:has?esc(cur.text):S.delay===0?`${nm} texts right away, with a notification sound.`:`${nm} texts you ${S.delay} seconds after you tap, with a notification sound.`}
-  else if(exc){has=!!cur.excuse;txt=armed?"Your excuse is on its way. Look natural.":has?esc(cur.excuse):"Pick a situation below, then tap Get excuse. The dial delays the reveal."}
-  else{has=!!cur.silence;txt=has?esc(cur.silence):"Tap when the room goes quiet. The dial can keep feeding you new lines automatically."}
+  else if(exc){has=!!cur.excuse;txt=armed?"Your excuse is on its way. Look natural.":has?esc(cur.excuse):"Pick a situation below, then tap Get excuse."}
+  else{has=!!cur.silence;txt=has?esc(cur.silence):"Tap when the room goes quiet. Use the buttons below to get new lines automatically."}
   o.innerHTML=txt;o.classList.toggle("empty",!has);
   r.classList.toggle("hide",call||(S.mode==="silence"&&!has));
   r.innerHTML=(S.mode==="excuse"?`<div class="chips">${Object.keys(EXCUSES).map(c=>`<button class="chip ${S.ctx===c?"on":""}" data-c="${c}">${c}</button>`).join("")}</div>`:"")
     +(tx?`<small>MESSAGE TYPE</small><div class="chips">${Object.keys(TYPES).map(k=>`<button class="chip ${S.textType===k?"on":""}" data-k="${k}">${TYPES[k]}</button>`).join("")}</div>`
-      +(S.textType==="custom"?`<input class="inset in cin" id="cin" maxlength="120" autocomplete="off" placeholder="Type your own message" value="${esc(S.customText)}">`:"")
-      +`<small>SEND IN</small><div class="chips">${DELAYS.map(d=>`<button class="chip ${S.delay===d?"on":""}" data-d="${d}">${DLABEL[d]}</button>`).join("")}</div>`:"")
+      +(S.textType==="custom"?`<input class="inset in cin" id="cin" maxlength="120" autocomplete="off" placeholder="Type your own message" value="${esc(S.customText)}">`:""):"")
     +(has&&!tx?`<div class="mini">${S.mode==="excuse"?`<button id="spk">Whisper it</button>`:""}<button id="cpy">Copy</button></div>`:"");
   setUses();
 }
@@ -401,8 +457,12 @@ function tickCd(){
 function bump(el){if(!G)return;G.fromTo(el,{scale:.9},{scale:1,duration:.7,ease:"elastic.out(1,.4)"})}
 function newExcuse(){let e;do{e=pick(EXCUSES[S.ctx])}while(e===cur.excuse&&EXCUSES[S.ctx].length>1);cur.excuse=e}
 function newLine(){let e;do{e=pick(BREAKERS)}while(e===cur.silence);cur.silence=e}
-function stopTimer(){if(pending){clearInterval(pending.t);pending=null}}
+let wl=null;
+async function keepAwake(on){try{if(on){if("wakeLock" in navigator&&!wl){wl=await navigator.wakeLock.request("screen");wl.addEventListener("release",()=>{wl=null})}}else if(wl){await wl.release();wl=null}}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&pending)keepAwake(true)});
+function stopTimer(){if(pending){clearInterval(pending.t);pending=null}keepAwake(false)}
 function arm(kind,secs,done,repeat){
+  keepAwake(true);
   pending={kind,end:Date.now()+secs*1000,total:secs};
   pending.t=setInterval(()=>{
     if(Date.now()<pending.end){tickCd();return}
@@ -437,14 +497,16 @@ function another(){
   if(pending)return;
   if(S.mode==="call"||S.mode==="text"){const i=CALLERS.indexOf(S.name);S.name=CALLERS[(i+1)%CALLERS.length];save();render();return}
   if(S.mode==="excuse")newExcuse();else newLine();
-  S.uses++;logEsc();save();render();bump("#out");
+  S.uses++;save();render();bump("#out");
 }
 
 /* press feel: squish and spring back */
 document.addEventListener("pointerdown",e=>{const b=e.target.closest(".pill,.round,.dial,.chip,.sm,.recb,.mini button");if(!b||!G)return;G.to(b,{scale:.94,duration:.12,ease:"power2.out",overwrite:true})});
 ["pointerup","pointercancel","pointerleave"].forEach(ev=>document.addEventListener(ev,e=>{const b=e.target.closest&&e.target.closest(".pill,.round,.dial,.chip,.sm,.recb,.mini button");if(!b||!G)return;G.to(b,{scale:1,duration:.7,ease:"elastic.out(1,.4)",overwrite:true})},true));
 
-$("#seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(pending){toast("Cancel the timer first");return}S.mode=b.dataset.m;save();render()};
+$("#seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(pending){stopTimer();toast("Timer cancelled")}S.mode=b.dataset.m;save();render()};
+$("#dchips").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;if(pending){stopTimer();toast("Timer cancelled")}const v=+b.dataset.d;if(S.mode==="silence")S.auto=v;else S.delay=v;save();render();vib(8)};
+$("#stealthT").onclick=()=>{S.stealth=!S.stealth;save();render()};
 $("#go").onclick=act;
 $("#bw").onclick=another;
 $("#dreset").onclick=e=>{
@@ -459,10 +521,9 @@ $("#nm").oninput=e=>{S.name=e.target.value;save();if(!pending)$("#go").innerHTML
 $("#nm").onblur=render;
 $("#shakeT").onclick=()=>setShake(!S.shake);
 $("#res").onclick=e=>{
-  const c=e.target.closest("[data-c]"),k=e.target.closest("[data-k]"),d=e.target.closest("[data-d]");
+  const c=e.target.closest("[data-c]"),k=e.target.closest("[data-k]");
   if(c){S.ctx=c.dataset.c;cur.excuse=null;save();render();return}
   if(k){S.textType=k.dataset.k;cur.text=null;save();render();return}
-  if(d){if(pending){toast("Cancel the timer first");return}S.delay=+d.dataset.d;save();render();return}
   const txt=S.mode==="excuse"?cur.excuse:cur.silence;
   if(e.target.closest("#cpy")){(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast("Copied"),()=>toast("Couldn't copy"))}
   else if(e.target.closest("#spk")){
@@ -544,7 +605,7 @@ function rui(){
   $("#rect").textContent=on?"Stop":rstate==="ready"?"Record again":"Record";
   const b=$("#rbtn");
   if(rstate==="ready"){
-    $("#rst").textContent="Voice note "+mmss(rdur)+". Stays on this phone only.";
+    $("#rst").textContent="Voice note "+mmss(rdur)+". Stays on this phone and is gone when you close the page.";
     b.innerHTML=`<button id="rplay">Play</button><button id="rsave">Save</button><button id="rdel">Delete</button>`;
   }else{
     b.innerHTML="";
@@ -647,6 +708,22 @@ async function setShake(on){
   }else window.removeEventListener("devicemotion",onMotion);
   S.shake=on;save();render();
 }
+
+/* ---------- first-run intro ---------- */
+const STEPS=[["Pick what you need","Fake call, fake text, a conversation starter, or a ready-made excuse. Tap one of the four round buttons."],["Set who and when","Choose who it is from, then how long to wait. Tap the orange button, put your phone away and carry on naturally."],["Before you start","Keep this page open and your phone unlocked."+(IOS?" Turn off silent mode on your iPhone so you can hear the ring and text tone.":" Turn your volume up so you can hear the ring and text tone.")]];
+let istep=0;
+function showIntro(i){
+  istep=i;const st=STEPS[i];
+  $("#istep").innerHTML=`<small>STEP ${i+1} OF ${STEPS.length}</small><h2>${st[0]}</h2><p>${st[1]}</p>`;
+  $("#idots").innerHTML=STEPS.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("");
+  $("#inext").textContent=i===STEPS.length-1?"Got it":"Next";
+  $("#intro").classList.add("on");
+}
+function closeIntro(){$("#intro").classList.remove("on");store.set("intro",1)}
+$("#inext").onclick=()=>{istep<STEPS.length-1?showIntro(istep+1):closeIntro()};
+$("#iskip").onclick=closeIntro;
+$("#help").onclick=()=>showIntro(0);
+if(!store.get("intro",0))setTimeout(()=>showIntro(0),1900);
 
 /* ---------- boot: tiles melt into one drop, then spring apart ---------- */
 let bt=true;setInterval(()=>{bt=!bt;$("#brt").textContent=bt?"Breathe in":"Breathe out"},4000);
