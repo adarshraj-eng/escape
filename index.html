@@ -450,7 +450,8 @@ const TYPES={urgent:"Urgent",work:"Work",family:"Family",friend:"Friend",custom:
 const AUTOS=[0,20,40,60];
 
 /* ---------- state ---------- */
-let S=Object.assign({mode:"call",name:"Mom",delay:10,auto:0,ctx:"Anywhere",textType:"urgent",customText:"",shake:false,uses:0},store.get("esc",{}));
+let S=Object.assign({mode:"excuse",name:"Mom",delay:10,auto:0,ctx:"Anywhere",textType:"urgent",customText:"",shake:false,uses:0},store.get("esc",{}));
+S.mode="excuse"; // always open on Excuse
 if(!(S.delay>=0&&S.delay<=3600))S.delay=10;
 if(!(S.auto>=0&&S.auto<=600))S.auto=0;
 if(!TYPES[S.textType])S.textType="urgent";
