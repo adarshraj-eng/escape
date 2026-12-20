@@ -275,6 +275,93 @@ body.stealth .ps{display:none}
 .inav{display:flex;gap:10px;justify-content:space-between;align-items:center}
 .inav button{min-height:46px;padding:0 20px;border-radius:99px;font-weight:700;color:#fff}
 .ibtn{background:linear-gradient(180deg,rgba(255,190,140,.95),rgba(238,76,16,.95));box-shadow:inset 1.5px 1.5px 2px rgba(255,255,255,.8),0 8px 22px rgba(255,100,30,.4);min-width:120px}
+/* ===== debit card + controls ===== */
+.card{aspect-ratio:1.586;min-height:0;border-radius:22px;padding:16px 18px 14px;background-image:linear-gradient(125deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 40%,rgba(255,255,255,.12) 100%),linear-gradient(180deg,rgba(255,255,255,.12),transparent 30%)!important}
+.card .clk{align-items:center}
+.lg{display:flex;align-items:center;gap:12px}
+.card .cchip{flex:none}
+#help{flex:none}
+.cfoot{flex-wrap:wrap;row-gap:2px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+.dplus{position:absolute;top:8px;left:8px;z-index:3;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.8rem;background:linear-gradient(160deg,rgba(255,190,140,.9),rgba(238,76,16,.85));box-shadow:inset 1.5px 1.5px 2px rgba(255,255,255,.8),0 4px 12px rgba(255,100,30,.4)}
+#dchips{display:none}
+/* ===== compact pass ===== */
+.card{aspect-ratio:auto;min-height:0;padding:12px 14px 10px;gap:8px;border-radius:20px}
+.card .screen{font-size:1rem;line-height:1.3}
+.cfoot{font-size:.7rem}
+.cchip{width:32px;height:23px;border-radius:6px}.cchip::after{inset:5px 6px}
+.res{padding:10px 12px!important;gap:6px}
+.res .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;padding-bottom:2px}
+.res .chips::-webkit-scrollbar{display:none}
+.res .chip{flex:none;min-height:34px;padding:0 13px;font-size:.78rem}
+.res .mini{gap:6px}.res .mini button{min-height:32px;padding:0 13px;font-size:.78rem}
+.mdesc{font-size:.8rem;margin-top:0}
+.dstl{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:5px;height:30px;padding:0 11px;border-radius:99px;font-size:.72rem;font-weight:700;color:#fff;background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.04));box-shadow:var(--rim),0 4px 10px rgba(0,0,0,.3)}
+.dstl svg{width:14px;height:14px}
+.dstl.on{background:linear-gradient(160deg,rgba(255,190,140,.9),rgba(238,76,16,.85));box-shadow:inset 1.5px 1.5px 2px rgba(255,255,255,.8),0 4px 12px rgba(255,100,30,.4)}
+.actv{padding:12px 12px 4px}
+.arow{padding:8px 0;gap:10px}
+.arow .ic{width:34px;height:34px}.arow .ic svg{width:16px;height:16px}
+.at b{font-size:.88rem;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
+.am{flex:none;padding:3px 9px;border-radius:99px;box-shadow:var(--rim);font-size:.68rem}
+.tip{font-size:.72rem;margin-top:-6px}
+.dwrap .dial svg{inset:6%;width:88%;height:88%}
+/* ===== real debit card ===== */
+.card{aspect-ratio:1.7;padding:16px 18px 14px;gap:10px;border-radius:22px}
+.card .screen{font-size:1.08rem;line-height:1.35}
+.cfoot{font-size:.74rem}
+svg.cchip{width:44px;height:32px;display:block;background:none!important;box-shadow:none!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.rtc{display:flex;align-items:center;gap:10px}
+.dbt{font-size:.85rem;font-weight:800;font-style:italic;letter-spacing:.14em;color:rgba(255,255,255,.92);text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.pcv{width:104px;height:104px;display:block;pointer-events:none}
+.bw{display:grid;place-items:center}
+/* ===== animated mode icons ===== */
+.seg .ic svg{transform-origin:50% 50%;will-change:transform}
+@keyframes exIdle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.12) rotate(20deg)}}
+@keyframes exOn{0%{transform:scale(1) rotate(0)}50%{transform:scale(1.3) rotate(180deg)}100%{transform:scale(1) rotate(360deg)}}
+@keyframes moIdle{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes moOn{0%,100%{transform:rotate(-18deg) translateY(1px)}50%{transform:rotate(18deg) translateY(-2px)}}
+@keyframes txIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+@keyframes txOn{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-5px) rotate(-7deg)}50%{transform:translateY(0) rotate(0)}70%{transform:translateY(-3px) rotate(6deg)}}
+@keyframes phIdle{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-8deg)}92%{transform:rotate(8deg)}}
+@keyframes phOn{0%,60%,100%{transform:rotate(0)}8%,24%,40%{transform:rotate(-18deg)}16%,32%,48%{transform:rotate(18deg)}}
+.seg [data-m=excuse] .ic svg{animation:exIdle 3.4s ease-in-out infinite}
+.seg [data-m=excuse].on .ic svg{animation:exOn 2.2s ease-in-out infinite}
+.seg [data-m=silence] .ic svg{animation:moIdle 4s ease-in-out infinite}
+.seg [data-m=silence].on .ic svg{animation:moOn 2.6s ease-in-out infinite}
+.seg [data-m=text] .ic svg{animation:txIdle 3s ease-in-out infinite}
+.seg [data-m=text].on .ic svg{animation:txOn 1.8s ease-in-out infinite}
+.seg [data-m=call] .ic svg{animation:phIdle 4.5s ease-in-out infinite}
+.seg [data-m=call].on .ic svg{animation:phOn 1.8s ease-in-out infinite}
+/* ===== meaningful icon animations (selected mode only) ===== */
+.seg .ic{position:relative;overflow:visible}
+.seg .ic::before,.seg .ic::after{content:"";position:absolute;pointer-events:none;opacity:0}
+@keyframes ripple{0%{transform:scale(1);opacity:.75}100%{transform:scale(1.55);opacity:0}}
+@keyframes badge{0%,12%{transform:scale(0);opacity:1}28%{transform:scale(1.3)}38%,82%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
+@keyframes floatz{0%{transform:translate(0,6px) scale(.6);opacity:0}30%{opacity:1}100%{transform:translate(9px,-15px) scale(1.15);opacity:0}}
+@keyframes spark{0%,100%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1.1) rotate(90deg);opacity:1}}
+@keyframes starGlow{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.18) rotate(45deg)}}
+@keyframes bubblePop{0%,100%{transform:scale(1)}15%{transform:scale(1.18) rotate(-4deg)}30%{transform:scale(.97)}}
+@keyframes moonRock{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+/* Call: phone shakes while ring waves spread out, like an incoming call */
+.seg [data-m=call].on .ic::before,.seg [data-m=call].on .ic::after{inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.85);animation:ripple 1.8s ease-out infinite}
+.seg [data-m=call].on .ic::after{animation-delay:.6s}
+.seg [data-m=call].on .ic svg{animation:phOn 1.8s ease-in-out infinite}
+/* Text: bubble pops and a red "1" notification badge appears */
+.seg [data-m=text].on .ic svg{animation:bubblePop 2.4s ease-in-out infinite}
+.seg [data-m=text].on .ic::after{content:"1";top:-3px;right:-3px;width:18px;height:18px;border-radius:50%;background:#ff3b30;color:#fff;font-size:.66rem;font-weight:800;line-height:18px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.4);animation:badge 2.4s ease-in-out infinite}
+/* Say something: the moon is the quiet room, little zzz float up */
+.seg [data-m=silence].on .ic svg{animation:moonRock 3s ease-in-out infinite}
+.seg [data-m=silence].on .ic::before{content:"z";left:60%;top:7px;font-size:.7rem;font-weight:800;color:#ffd1b0;animation:floatz 2.4s ease-out infinite}
+.seg [data-m=silence].on .ic::after{content:"Z";left:66%;top:3px;font-size:.9rem;font-weight:800;color:#fff;animation:floatz 2.4s ease-out 1.2s infinite}
+/* Excuse: a star that generates, with sparks twinkling around it */
+.seg [data-m=excuse].on .ic svg{animation:starGlow 2s ease-in-out infinite}
+.seg [data-m=excuse].on .ic::before{content:"✦";top:6px;right:8px;font-size:.6rem;color:#ffd1b0;animation:spark 1.6s ease-in-out infinite}
+.seg [data-m=excuse].on .ic::after{content:"✦";bottom:7px;left:8px;font-size:.5rem;color:#fff;animation:spark 1.6s ease-in-out .8s infinite}
+.dhint{display:block;font-style:normal;margin-top:6px;font-size:.7rem;font-weight:800;letter-spacing:.06em;color:#ffb98c;text-transform:uppercase}
+/* selected icon: orange, white glyph, no ripple */
+.seg [data-m=call].on .ic::before,.seg [data-m=call].on .ic::after{display:none!important;animation:none!important}
+.seg button.on .ic{background:linear-gradient(180deg,rgba(255,190,140,.95) 0%,rgba(255,122,48,.95) 50%,rgba(238,76,16,.97) 100%)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),inset 2px 2px 3px -1px rgba(255,255,255,.9),inset -2px -2px 3px -1px rgba(255,210,170,.6),0 8px 22px rgba(255,100,30,.45)!important}
+.seg button.on .ic svg{color:#fff;fill:#fff}
 </style>
 </head>
 <body>
@@ -285,30 +372,16 @@ body.stealth .ps{display:none}
 
 <div id="app"><div class="board" id="board">
   <section class="tile top card" data-t>
-    <div class="clk"><span class="brand"><i class="logo"></i>Escape</span><span class="rt"><span id="tm">--:--</span><button id="help" aria-label="How it works">?</button></span></div>
-    <div class="cchip" aria-hidden="true"></div>
+    <div class="clk"><span class="lg"><svg class="cchip" viewBox="0 0 44 32" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e7ac"/><stop offset=".45" stop-color="#d6ad57"/><stop offset="1" stop-color="#9c7326"/></linearGradient><linearGradient id="cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x=".75" y=".75" width="42.5" height="30.5" rx="6" fill="url(#cg)" stroke="#7a5617" stroke-opacity=".7" stroke-width="1.2"/><rect x=".75" y=".75" width="42.5" height="30.5" rx="6" fill="url(#cs)"/><g fill="none" stroke="#6d4c12" stroke-opacity=".8" stroke-width="1"><path d="M1 11h12M1 21h12M31 11h12M31 21h12M13 4v24M31 4v24"/><rect x="13" y="9" width="18" height="14" rx="3.5"/></g></svg><span class="brand">Escape</span></span><span class="rtc"><span class="dbt">DEBIT</span><button id="help" aria-label="How it works">?</button></span></div>
     <div class="inset screen" id="out" aria-live="polite"></div>
-    <div class="cfoot"><span id="dt">--/--</span><span id="cmode"></span></div>
+    <div class="cfoot"><span><span id="dt">--/--</span> · <span id="tm">--:--</span></span><span id="cmode"></span></div>
   </section>
 
   <div class="seg" id="seg" data-t role="tablist"><i id="thumb"></i>
-    <button data-m="call" role="tab"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11 11 0 003.5.56 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11 11 0 00.56 3.5 1 1 0 01-.25 1z"/></svg></span><span class="lb">Fake call</span></button><button data-m="text" role="tab"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a2 2 0 012 2v10a2 2 0 01-2 2H9l-5 4v-4a2 2 0 01-2-2V5a2 2 0 012-2z"/></svg></span><span class="lb">Fake text</span></button><button data-m="silence" role="tab"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 14.5A9 9 0 119.5 3a7 7 0 0011.5 11.5z"/></svg></span><span class="lb">Say something</span></button><button data-m="excuse" role="tab"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg></span><span class="lb">Get excuse</span></button>
+    <button data-m="excuse" role="tab"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg></span><span class="lb">Excuse</span></button><button data-m="silence" role="tab"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 14.5A9 9 0 119.5 3a7 7 0 0011.5 11.5z"/></svg></span><span class="lb">Say something</span></button><button data-m="text" role="tab"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a2 2 0 012 2v10a2 2 0 01-2 2H9l-5 4v-4a2 2 0 01-2-2V5a2 2 0 012-2z"/></svg></span><span class="lb">Text</span></button><button data-m="call" role="tab"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11 11 0 003.5.56 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11 11 0 00.56 3.5 1 1 0 01-.25 1z"/></svg></span><span class="lb">Call</span></button>
   </div>
 
   <p class="mdesc" id="mdesc"></p>
-
-  <div class="row2" data-t>
-    <div class="dwrap"><button class="tile dial" id="dial" aria-label="Change ring delay">
-      <svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pg" id="pg" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
-      <div class="dc"><b id="dtime">00:10</b><small id="dsub">RING DELAY</small></div>
-    </button>
-    <button class="dreset" id="dreset" aria-label="Reset timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.7L3 8"/><path d="M3 3v5h5"/></svg></button></div>
-    <div class="tile blobt"><button class="bw" id="bw" aria-label="Change caller"><div class="blob" id="blob"></div></button><input class="inset in" id="nm" maxlength="20" autocomplete="off" aria-label="Caller name"></div>
-  </div>
-
-  <div class="dchips" id="dchips" data-t></div>
-
-  <section class="tile res" id="res" data-t></section>
 
   <div class="row3" data-t>
     <button class="pill" id="go"></button>
@@ -316,8 +389,20 @@ body.stealth .ps{display:none}
 
   <p class="tip" id="tip"></p>
 
+  <div class="row2" data-t>
+    <div class="dwrap"><button class="tile dial" id="dial" aria-label="Add 10 seconds">
+      <svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pg" id="pg" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
+      <div class="dc"><b id="dtime">00:10</b><small id="dsub">RING DELAY</small><em class="dhint">Tap +10</em></div>
+    </button>
+    <button class="dstl" id="dstl" aria-label="Stealth mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>Stealth</button>
+    <button class="dreset" id="dreset" aria-label="Reset timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.7L3 8"/><path d="M3 3v5h5"/></svg></button></div>
+    <div class="tile blobt"><button class="bw" id="bw" aria-label="Change caller"><canvas class="pcv" id="blob" width="200" height="200" aria-hidden="true"></canvas></button><input class="inset in" id="nm" maxlength="20" autocomplete="off" aria-label="Caller name"></div>
+  </div>
+
+
+  <section class="tile res" id="res" data-t></section>
+
   <details class="more" id="more"><summary>More tools</summary>
-  <button class="tile stl" id="stealthT" data-t aria-label="Stealth mode"><span class="stt"><b>Stealth mode</b><small>Dims the screen and hides the countdown while a timer runs.</small></span><div class="sw" id="stealth" role="switch"></div></button>
   <div class="row5" data-t>
     <button class="tile recb" id="rec" aria-label="Start recording"><div class="micw" id="micw"></div><div class="t" id="rect">Record</div></button>
     <div class="tile recp"><div class="inset lvl" id="lvl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="rst" id="rst">Tap the mic to record a voice note.</div><div class="mini" id="rbtn"></div></div>
@@ -366,22 +451,25 @@ const AUTOS=[0,20,40,60];
 
 /* ---------- state ---------- */
 let S=Object.assign({mode:"call",name:"Mom",delay:10,auto:0,ctx:"Anywhere",textType:"urgent",customText:"",shake:false,uses:0},store.get("esc",{}));
-if(!DELAYS.includes(S.delay))S.delay=10;
-if(!AUTOS.includes(S.auto))S.auto=0;
+if(!(S.delay>=0&&S.delay<=3600))S.delay=10;
+if(!(S.auto>=0&&S.auto<=600))S.auto=0;
 if(!TYPES[S.textType])S.textType="urgent";
 if(!Array.isArray(S.log))S.log=[];
 if(!EXCUSES[S.ctx])S.ctx="Anywhere";
-const MLABEL={call:"Fake call",text:"Fake text",silence:"Say something",excuse:"Get excuse"};
+const MLABEL={call:"Call",text:"Text",silence:"Say something",excuse:"Excuse"};
 const MDESC={call:"Your phone rings like a real incoming call. Choose who calls and when.",text:"A fake message pops up with a notification sound. Choose who texts, what it says and when.",silence:"Stuck in a quiet moment? Tap for a conversation starter.",excuse:"Get a believable reason to leave. Choose the situation, then when to reveal it."};
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+const dl=v=>DLABEL[v]||(v<60?v+"s":Math.floor(v/60)+"m"+(v%60?" "+(v%60)+"s":""));
 const MI={call:'<path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11 11 0 003.5.56 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11 11 0 00.56 3.5 1 1 0 01-.25 1z"/>',text:'<path d="M4 3h16a2 2 0 012 2v10a2 2 0 01-2 2H9l-5 4v-4a2 2 0 01-2-2V5a2 2 0 012-2z"/>',silence:'<path d="M21 14.5A9 9 0 119.5 3a7 7 0 0011.5 11.5z"/>',excuse:'<path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/>'};
-function logEsc(){S.log.unshift({m:S.mode,n:S.name||"Mom",t:Date.now()});S.log.length=Math.min(S.log.length,4)}
+function logEsc(o){S.log.unshift(Object.assign({t:Date.now()},o));S.log.length=Math.min(S.log.length,6);save()}
 function renderAct(){
   const L=S.log,el=document.getElementById("alist");
   el.innerHTML=L.length?L.map(e=>{
-    const ti=e.m==="call"?"Call from "+e.n:e.m==="text"?"Text from "+e.n:e.m==="excuse"?"Excuse ready":"Conversation starter";
     const tm=new Date(e.t).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});
-    return `<div class="arow"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor">${MI[e.m]}</svg></span><span class="at"><b>${esc(ti)}</b><small>${tm}</small></span><span class="am">${e.m}</span></div>`}).join(""):'<div class="aemp">Nothing yet. Your escapes show up here.</div>';
+    const title=e.m==="call"?"Call from "+(e.n||"Mom"):(e.d||(e.m==="excuse"?"Excuse":e.m==="text"?"Text":"Conversation starter"));
+    const sub=e.m==="call"?"Fake call":e.m==="text"?"Text from "+(e.n||"Mom"):e.m==="excuse"?"Excuse":"Say something";
+    const cat=e.m==="call"?"Call":e.m==="text"?(e.c||"Text"):e.m==="excuse"?(e.c||"Excuse"):"Starter";
+    return `<div class="arow"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor">${MI[e.m]}</svg></span><span class="at"><b>${esc(title)}</b><small>${esc(sub)} · ${tm}</small></span><span class="am">${esc(cat)}</span></div>`}).join(""):'<div class="aemp">Nothing yet. Your escapes show up here.</div>';
 }
 const save=()=>store.set("esc",S);
 let cur={excuse:null,silence:null};
@@ -402,10 +490,8 @@ function setUses(){
 function render(){
   $("#cmode").textContent=MLABEL[S.mode].toUpperCase()+(S.mode==="call"||S.mode==="text"?" · "+(S.name||"Mom"):"");renderAct();
   $("#mdesc").textContent=MDESC[S.mode];
-  document.body.classList.toggle("stealth",!!pending&&!!S.stealth);$("#stealth").classList.toggle("on",!!S.stealth);$("#stealth").setAttribute("aria-checked",!!S.stealth);
+  document.body.classList.toggle("stealth",!!pending&&!!S.stealth);$("#dstl").classList.toggle("on",!!S.stealth);$("#dstl").setAttribute("aria-pressed",!!S.stealth);
   {const dc=S.mode==="call",dt=S.mode==="text",de=S.mode==="excuse",sil=S.mode==="silence";
-   const opts=sil?AUTOS.map(v=>[v,v?v+"s":"Off"]):DELAYS.map(v=>[v,DLABEL[v]]),cv=sil?S.auto:S.delay;
-   $("#dchips").innerHTML=`<small>${dc?"RING IN":dt?"TEXT IN":de?"REVEAL IN":"AUTO NEW LINE EVERY"}</small><div class="chips">`+opts.map(([v,l])=>`<button class="chip ${cv===v?"on":""}" data-d="${v}">${l}</button>`).join("")+`</div>`;
    const tip=$("#tip");tip.hidden=sil&&!S.auto;
    tip.textContent=IOS?"Keep this page open and your phone unlocked. Turn off silent mode so you can hear it.":"Keep this page open and your phone unlocked while the timer runs.";}
   const idx=["call","text","silence","excuse"].indexOf(S.mode);
@@ -417,7 +503,7 @@ function render(){
   $("#shake").classList.toggle("on",S.shake);$("#shake").setAttribute("aria-checked",S.shake);
   const call=S.mode==="call",exc=S.mode==="excuse",tx=S.mode==="text",who=call||tx;
   $("#nm").disabled=!who;$("#nm").style.opacity=who?1:.45;
-  $("#bw").setAttribute("aria-label",who?"Change sender":"Another one");$("#dial").setAttribute("aria-label",call?"Change ring delay":exc?"Change reveal delay":tx?"Change text delay":"Change auto-next timer");
+  $("#bw").setAttribute("aria-label",who?"Change sender":"Another one");$("#dial").setAttribute("aria-label",call?"Add 10 seconds":exc?"Add 10 seconds":tx?"Add 10 seconds":"Add 10 seconds");
   if(!armed){
     $("#dtime").textContent=call||exc||tx?mmss(S.delay):S.auto?mmss(S.auto):"OFF";
     $("#dsub").textContent=call?"RING DELAY":exc?"REVEAL DELAY":tx?"TEXT DELAY":"AUTO-NEXT";
@@ -425,17 +511,17 @@ function render(){
   }
   const go=$("#go");go.classList.toggle("armed",armed);
   go.classList.toggle("two",!armed);
-  const when=S.delay?`in ${DLABEL[S.delay]}`:"right away";
-  const pl=call?(S.delay?`Call me in ${DLABEL[S.delay]}`:"Call me now"):tx?(S.delay?`Text me in ${DLABEL[S.delay]}`:"Text me now"):exc?(S.delay?`Get excuse in ${DLABEL[S.delay]}`:"Get an excuse"):(S.auto?"Start auto lines":"Give me a line");
+  const when=S.delay?`in ${dl(S.delay)}`:"right away";
+  const pl=call?(S.delay?`Call me in ${dl(S.delay)}`:"Call me now"):tx?(S.delay?`Text me in ${dl(S.delay)}`:"Text me now"):exc?(S.delay?`Get excuse in ${dl(S.delay)}`:"Get an excuse"):(S.auto?"Start auto lines":"Give me a line");
   const sub=call?`Ring from ${esc(S.name||"Mom")}`:tx?`Message from ${esc(S.name||"Mom")}`:exc?`Situation: ${esc(S.ctx)}`:S.auto?`New line every ${S.auto}s`:"Tap again for another";
   if(armed)go.innerHTML=`<span class="dot"></span>${pending.kind==="auto"?"Stop":"Cancel"}`;
   else go.innerHTML=`<span class="pl">${pl}</span><span class="ps">${sub}</span>`;
   const nm=esc(S.name||"Mom"),o=$("#out"),r=$("#res");
   let txt,has=false;
-  if(call)txt=armed?`${nm} is about to call. Hold your phone naturally.`:S.delay===0?`${nm} calls right away. Pick a delay below if you want to wait.`:`${nm} calls ${S.delay} seconds after you tap. Change the delay with the buttons below.`;
+  if(call)txt=armed?`${nm} is about to call. Hold your phone naturally.`:S.delay===0?`${nm} calls right away. Tap the timer to add 10 seconds.`:`${nm} calls ${S.delay} seconds after you tap. Tap the timer to add 10 seconds.`;
   else if(tx){has=!!cur.text&&!armed;txt=armed?`A text from ${nm} is on its way. Look natural.`:has?esc(cur.text):S.delay===0?`${nm} texts right away, with a notification sound.`:`${nm} texts you ${S.delay} seconds after you tap, with a notification sound.`}
   else if(exc){has=!!cur.excuse;txt=armed?"Your excuse is on its way. Look natural.":has?esc(cur.excuse):"Pick a situation below, then tap Get excuse."}
-  else{has=!!cur.silence;txt=has?esc(cur.silence):"Tap when the room goes quiet. Use the buttons below to get new lines automatically."}
+  else{has=!!cur.silence;txt=has?esc(cur.silence):"Tap when the room goes quiet. Tap the timer to set how often new lines come."}
   o.innerHTML=txt;o.classList.toggle("empty",!has);
   r.classList.toggle("hide",call||(S.mode==="silence"&&!has));
   r.innerHTML=(S.mode==="excuse"?`<div class="chips">${Object.keys(EXCUSES).map(c=>`<button class="chip ${S.ctx===c?"on":""}" data-c="${c}">${c}</button>`).join("")}</div>`:"")
@@ -455,8 +541,8 @@ function tickCd(){
 
 /* ---------- actions ---------- */
 function bump(el){if(!G)return;G.fromTo(el,{scale:.9},{scale:1,duration:.7,ease:"elastic.out(1,.4)"})}
-function newExcuse(){let e;do{e=pick(EXCUSES[S.ctx])}while(e===cur.excuse&&EXCUSES[S.ctx].length>1);cur.excuse=e}
-function newLine(){let e;do{e=pick(BREAKERS)}while(e===cur.silence);cur.silence=e}
+function newExcuse(lg){let e;do{e=pick(EXCUSES[S.ctx])}while(e===cur.excuse&&EXCUSES[S.ctx].length>1);cur.excuse=e;if(lg===true)logEsc({m:"excuse",d:e,c:S.ctx})}
+function newLine(lg){let e;do{e=pick(BREAKERS)}while(e===cur.silence);cur.silence=e;if(lg===true)logEsc({m:"silence",d:e})}
 let wl=null;
 async function keepAwake(on){try{if(on){if("wakeLock" in navigator&&!wl){wl=await navigator.wakeLock.request("screen");wl.addEventListener("release",()=>{wl=null})}}else if(wl){await wl.release();wl=null}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&pending)keepAwake(true)});
@@ -475,21 +561,21 @@ function act(){
   vib(15);
   if(pending){const auto=pending.kind==="auto";stopTimer();render();toast(auto?"Stopped":"Cancelled");return}
   if(S.mode==="call"){
-    S.name=($("#nm").value||S.name).trim()||"Mom";S.uses++;logEsc();save();
+    S.name=($("#nm").value||S.name).trim()||"Mom";S.uses++;save();
     audio(); // iPhone only allows sound that starts from a tap, so unlock it now
     if(S.delay===0){showCall();render();return}
     arm("call",S.delay,showCall);
   }else if(S.mode==="text"){
-    S.name=($("#nm").value||S.name).trim()||"Mom";S.uses++;logEsc();save();
+    S.name=($("#nm").value||S.name).trim()||"Mom";S.uses++;save();
     audio(); // unlock sound on this tap so the tone can play after the delay
     if(S.delay===0){sendText();render();return}
     arm("text",S.delay,sendText);
   }else if(S.mode==="excuse"){
-    S.uses++;logEsc();save();
-    if(S.delay===0){newExcuse();render();bump("#out")}else arm("excuse",S.delay,newExcuse);
+    S.uses++;save();
+    if(S.delay===0){newExcuse(true);render();bump("#out")}else arm("excuse",S.delay,()=>newExcuse(true));
   }else{
-    S.uses++;logEsc();save();newLine();render();bump("#out");
-    if(S.auto>0)arm("auto",S.auto,newLine,true);
+    S.uses++;save();newLine(true);render();bump("#out");
+    if(S.auto>0)arm("auto",S.auto,()=>newLine(true),true);
   }
 }
 function another(){
@@ -505,18 +591,17 @@ document.addEventListener("pointerdown",e=>{const b=e.target.closest(".pill,.rou
 ["pointerup","pointercancel","pointerleave"].forEach(ev=>document.addEventListener(ev,e=>{const b=e.target.closest&&e.target.closest(".pill,.round,.dial,.chip,.sm,.recb,.mini button");if(!b||!G)return;G.to(b,{scale:1,duration:.7,ease:"elastic.out(1,.4)",overwrite:true})},true));
 
 $("#seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(pending){stopTimer();toast("Timer cancelled")}S.mode=b.dataset.m;save();render()};
-$("#dchips").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;if(pending){stopTimer();toast("Timer cancelled")}const v=+b.dataset.d;if(S.mode==="silence")S.auto=v;else S.delay=v;save();render();vib(8)};
-$("#stealthT").onclick=()=>{S.stealth=!S.stealth;save();render()};
+$("#dstl").onclick=e=>{e.stopPropagation();S.stealth=!S.stealth;save();render();toast(S.stealth?"Stealth on: screen hides while a timer runs":"Stealth off")};
 $("#go").onclick=act;
-$("#bw").onclick=another;
+$("#bw").onclick=()=>{burst();another()};
 $("#dreset").onclick=e=>{
   e.stopPropagation();vib(10);
   const was=pending;stopTimer();S.delay=0;S.auto=0;save();render();toast(was?"Timer cancelled and reset":"Timer reset")};
 $("#dial").onclick=()=>{
-  if(pending)return;
-  if(S.mode==="silence")S.auto=AUTOS[(AUTOS.indexOf(S.auto)+1)%AUTOS.length];
-  else S.delay=DELAYS[(DELAYS.indexOf(S.delay)+1)%DELAYS.length];
-  save();render();vib(8)};
+  vib(8);
+  if(pending){pending.end+=10000;pending.total+=10;tickCd();return}
+  if(S.mode==="silence")S.auto=Math.min(600,(S.auto||0)+10);else S.delay=Math.min(3600,(S.delay||0)+10);
+  save();render()};
 $("#nm").oninput=e=>{S.name=e.target.value;save();if(!pending)$("#go").innerHTML=`Ring me &middot; ${esc(S.name||"Mom")}`;render()};
 $("#nm").onblur=render;
 $("#shakeT").onclick=()=>setShake(!S.shake);
@@ -547,7 +632,7 @@ function burst(){
 }
 const PHONE='<svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
 function showCall(){
-  const nm=S.name||"Mom";
+  const nm=S.name||"Mom";logEsc({m:"call",n:nm});
   $("#cnm").textContent=nm;$("#cav").textContent=nm.trim().charAt(0).toUpperCase()||"?";
   $("#cst").textContent="mobile";$("#say").textContent="";
   $("#cacts").innerHTML=`<button class="dec" data-a="dec"><i>${PHONE}</i>Decline</button><button class="acc" data-a="acc"><i>${PHONE}</i>Accept</button>`;
@@ -585,7 +670,7 @@ function ding(){
 let bannerT=null;
 function hideBanner(){clearTimeout(bannerT);$("#banner").classList.remove("show")}
 function sendText(){
-  const nm=S.name||"Mom";let m;if(S.textType==="custom")m=(S.customText||"").trim()||"Hey, call me when you can.";else{const L=TEXTS[S.textType]||TEXTS.urgent;do{m=pick(L)}while(m===cur.text&&L.length>1)}cur.text=m;
+  const nm=S.name||"Mom";let m;if(S.textType==="custom")m=(S.customText||"").trim()||"Hey, call me when you can.";else{const L=TEXTS[S.textType]||TEXTS.urgent;do{m=pick(L)}while(m===cur.text&&L.length>1)}cur.text=m;logEsc({m:"text",n:nm,d:m,c:TYPES[S.textType]});
   $("#bnm").textContent=nm;$("#btx").textContent=m;$("#bav").textContent=nm.trim().charAt(0).toUpperCase()||"?";
   audio();ding();vib([80,60,80]);
   $("#banner").classList.add("show");clearTimeout(bannerT);bannerT=setTimeout(hideBanner,7000);
@@ -709,6 +794,29 @@ async function setShake(on){
   S.shake=on;save();render();
 }
 
+/* ---------- particle orb: breathes, scatters on tap, regroups ---------- */
+const pc=$("#blob"),px=pc.getContext("2d"),PS=200,N=150,P=[];
+let burstT=-9,pt0=performance.now();
+for(let i=0;i<N;i++){const r=Math.sqrt((i+.5)/N)*62,a=i*2.39996;P.push({hx:Math.cos(a)*r,hy:Math.sin(a)*r,x:0,y:0,vx:0,vy:0,s:1+Math.random()*1.8,ph:Math.random()*6.28,h:16+Math.random()*16,l:52+Math.random()*16});P[i].x=P[i].hx;P[i].y=P[i].hy}
+function burst(){burstT=(performance.now()-pt0)/1000;P.forEach(p=>{const a=Math.atan2(p.hy,p.hx)+(Math.random()-.5)*1.2,v=3+Math.random()*7;p.vx=Math.cos(a)*v;p.vy=Math.sin(a)*v})}
+function pdraw(now){
+  const t=(now-pt0)/1000,fast=pc.classList.contains("fast"),sp=fast?3.2:1.3;
+  const br=1+.1*Math.sin(t*sp),since=t-burstT,k=since<.5?.004:since<1.2?.02+(since-.5)*.05:.06;
+  px.clearRect(0,0,PS,PS);px.globalCompositeOperation="lighter";
+  const gr=px.createRadialGradient(100,100,0,100,100,86);gr.addColorStop(0,"rgba(255,120,40,"+(.22+.08*Math.sin(t*sp))+")");gr.addColorStop(1,"rgba(255,90,20,0)");
+  px.fillStyle=gr;px.fillRect(0,0,PS,PS);
+  for(const p of P){
+    const tx=p.hx*br+Math.sin(t*.9+p.ph)*3,ty=p.hy*br+Math.cos(t*.8+p.ph)*3;
+    p.vx+=(tx-p.x)*k;p.vy+=(ty-p.y)*k;p.vx*=.9;p.vy*=.9;p.x+=p.vx;p.y+=p.vy;
+    const al=.55+.3*Math.sin(t*sp+p.ph);
+    px.fillStyle=`hsla(${p.h},100%,${p.l}%,${al})`;
+    px.beginPath();px.arc(100+p.x,100+p.y,p.s*(1+.15*Math.sin(t*sp+p.ph)),0,6.283);px.fill();
+  }
+  px.globalCompositeOperation="source-over";
+  if(!reduce)requestAnimationFrame(pdraw);
+}
+requestAnimationFrame(pdraw);
+
 /* ---------- first-run intro ---------- */
 const STEPS=[["Pick what you need","Fake call, fake text, a conversation starter, or a ready-made excuse. Tap one of the four round buttons."],["Set who and when","Choose who it is from, then how long to wait. Tap the orange button, put your phone away and carry on naturally."],["Before you start","Keep this page open and your phone unlocked."+(IOS?" Turn off silent mode on your iPhone so you can hear the ring and text tone.":" Turn your volume up so you can hear the ring and text tone.")]];
 let istep=0;
@@ -723,22 +831,13 @@ function closeIntro(){$("#intro").classList.remove("on");store.set("intro",1)}
 $("#inext").onclick=()=>{istep<STEPS.length-1?showIntro(istep+1):closeIntro()};
 $("#iskip").onclick=closeIntro;
 $("#help").onclick=()=>showIntro(0);
-if(!store.get("intro",0))setTimeout(()=>showIntro(0),1900);
+if(!store.get("intro",0))setTimeout(()=>showIntro(0),300);
 
 /* ---------- boot: tiles melt into one drop, then spring apart ---------- */
 let bt=true;setInterval(()=>{bt=!bt;$("#brt").textContent=bt?"Breathe in":"Breathe out"},4000);
 clock();setInterval(clock,10000);
 render();
 if(S.shake){S.shake=false;save();render()}
-if(G){
-  const tiles=[...document.querySelectorAll("[data-t]")],board=$("#board");
-  const br=board.getBoundingClientRect(),cy=br.top+Math.min(br.height,innerHeight)/2;
-  board.style.filter="url(#goo)";
-  G.set(tiles,{y:i=>cy-tiles[i].getBoundingClientRect().top-tiles[i].offsetHeight/2,scale:.35,opacity:.9,transformOrigin:"50% 50%"});
-  G.timeline({onComplete:()=>{board.style.filter="";G.set(tiles,{clearProps:"all"})}})
-    .to(tiles,{duration:.25,opacity:1},0)
-    .to(tiles,{y:0,scale:1,duration:1.1,ease:"elastic.out(1,.55)",stagger:.06},.35);
-}
 </script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="lensdefs"></defs></svg>
 <script>
@@ -773,7 +872,7 @@ function lens(el){
 }
 const sel=".tile,.ic,.pill,.banner",ro=new ResizeObserver(es=>es.forEach(e=>lens(e.target)));
 function init(){document.querySelectorAll(sel).forEach(e=>{ro.observe(e);lens(e)})}
-setTimeout(init,1800);
+init();
 })();
 </script>
 </body>
